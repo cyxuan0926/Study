@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    </style> 
+</head>
+<body>
+  <script>
+    // promise
+    // const promise = new Promise((resolve, reject) => {
+    //   // 执行器函数（`executor` 是同步代码
+    //   console.log('promise')
+    //   setTimeout(() => {
+    //     console.log(1)
+    //     resolve(2)
+    //   }, 1000)
+    // })
+    // console.log(promise)
+    // setTimeout(() => {
+    //   console.log('3')
+    // }, 4000)
+    // promise.then(value => {
+    //   console.log(`my value is ${value}`)
+    // })
+    // const p = Promise.resolve(1)
+    // const p2 = Promise.resolve(2)
+    // const p3 = Promise.resolve(() => {
+    //   setTimeout(() => 3, 1000)
+    // })
+    // con
+    // const pall = Promise.all([p, p2])
+    // pall.then(values => {
+    //   console.log(values)
+    // })
+    // new Promise(resolve => {
+    //   resolve(1)
+    // }).then(val => {
+    //   console.log(1, val)
+    // }).then(value => {
+    //   console.log(2, value)
+    // })
+    // console.log(4)
+    // 第一个完成的
+    // const prace = Promise.race([])
+    // throw new error: 状态变为rejected
+    // console.log(pall, 'dk')
+    // function *gen() {
+    //   const data = yield '1';
+    //   console.log('data', data)
+    //   const user = yield '2';
+    //   console.log('user', user)
+    //   const num = yield '3';
+    //   console.log('num', num)
+    // }
+    // const genfn = gen()
+    // const t1 = genfn.next()
+    // const t2 = genfn.next('yx')
+    // const t3 = genfn.next('xs')
+    // const t4 = genfn.next('ssss')
+    // console.log(t1, t2, t3, t4)
+    // new Promise((resolve, reject) => {
+    //   setTimeout(() => {
+    //     console.log(1)
+    //     resolve(1)
+    //   }, 5000)
+    // }).then(value => {
+    //   console.log(2, value)
+    //   return 2
+    // }).then(value => {
+    //   console.log(3, value)
+    //   return new Promise(resolve => {
+    //     setTimeout(() => {
+    //       resolve(3)
+    //     }, 1000)
+    //   })
+    // }).then(value => {
+    //   console.log(4)
+    // })
+    // const p = new Promise(resolve => {
+    //   console.log('0')
+    //   setTimeout(() => {
+    //     console.log('1')
+    //     resolve('1')
+    //   }, 1000)
+    // })
+    // p.then(value => {
+    //   console.log('2')
+    // })
+    // then 里面省略reject函数其实默认是throw 语句 
+    // new Promise((resolve, reject) => {
+    //   reject(1)
+    // }).then(value => {
+    //   console.log(value, 2)
+    // }).then(value => {
+    //   console.log(value, 4)
+    // }, reason => {
+    //   console.log('asdad')
+    //   throw 1;
+    // }).catch(reason => {
+    //   console.log(reason)
+    // }).then(value => {
+    //   console.log('value')
+    // }, reason => {
+    //   console.log('reason')
+    // })
+  </script>
+</body>
+</html>

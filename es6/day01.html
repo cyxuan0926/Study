@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      div {
+        width: 200px;
+        height: 200px;
+        background: #58a;
+      }
+    </style> 
+</head>
+<body>
+  <div id="ad"></div>
+  <script>
+    // const/let
+    // const a = 3;
+    // let b = 'dddddd';
+    // const obj = {
+    //   a: 1,
+    //   b: 2,
+    //   student: {
+    //     a: 'asd',
+    //     b: 'dd'
+    //   }
+    // }
+    // obj.a = 3;
+    // console.log(obj)
+    // const { a: c, b: d, student } = obj
+    // console.log(c, d, student)
+    // const str = `<ul>
+    //       <li></li>         
+    //   </ul`
+    // const test = `${a} value is 3`
+    // console.log(test)
+    // const objs = { a, b, c, d, student }
+    // console.log(objs)
+    // 剪头函数没有this/不能 new / 没有 arguments 参数
+    // function tb () {
+    //   console.log(Array.from(arguments), 'd') 
+    // }
+    // const fn = () => {
+    //   console.log(arguments)
+    // }
+    // tb(1, 2, 43)
+    // fn('1', 2, 3)
+    // const ad = document.getElementById('ad')
+    // ad.addEventListener('click', function() {
+    //   // setTimeout(() => {
+    //   //   this.style.background = 'red';
+    //   // } , 2000)
+    //   setTimeout((function() {
+    //     this.style.background = 'red'
+    //   }).bind(this), 2000)
+    // })
+    // const fn = function(a = 3, b = 4) {
+    //   console.log(a, b, arguments.length);
+    // }
+    // fn(2, 4, 5)
+    // const gn = ({ host = '123', ip = '222' } = {}) => {
+    //   console.log(host, ip)
+    // }
+    // gn()
+    // const date = (...args) => {
+    //   console.log(...args)
+    // }
+    // date(1, 3, 4)
+    // symbol: 表示独一无二的值 新的数据类型symbol
+    // const sy = Symbol('23')
+    // const sy2 = Symbol('23')
+    // const sy3 = Symbol.for('222')
+    // const sy4 = Symbol.for('222')
+    // console.log(sy, typeof sy, sy === sy2, sy3 === sy4);
+    // const ibjs = {
+    //   [Symbol('123')]: 1,
+    //   [Symbol('sdd')]: 2
+    // }
+    // console.log(ibjs)
+    // const arr = [1, 2, 4, 5]
+    // const iterator = arr[Symbol.iterator]()
+    // console.log(iterator.next())
+    // console.log(iterator.next())
+    // console.log(iterator.next())
+    // console.log(iterator.next())
+    // console.log(iterator.next())
+    const obs = {
+      name: 'ddd',
+      stud: ['xm', 'xh', 'xl', 'xs'],
+      [Symbol.iterator]: function() { // 有迭代器就可以用for...of 循环 实际的迭代器就是 Symbol.iterator 属性
+        let index = 0;
+        return {
+          next: () => {
+            if (index < this.stud.length) {
+              const result = { value: this.stud[index], done: false }
+              index ++;
+              return result
+            } else {
+              return { value: undefined, done: true}
+            }
+          }
+        }
+      }
+    }
+    // console.log(obs)
+    // for (let v of obs) {
+    //   console.log(v)
+    // }
+    // 生成器：一种特殊的函数 异步编程解决方案
+    // function *gen() {
+    //   yield '2';
+    //   yield 1 + 2;
+    // }
+
+    // const iterator = gen()
+    // for(let v of iterator) {
+    //   console.log(v)
+    // }
+    // promise
+    // const p = new Promise((resolve, reject) => {
+    //   setTimeout(function() {
+    //     resolve('ddd')
+    //     // reject(new Error('dsad'))
+    //   }, 1000)
+    // })
+    // const result = p.then(data => {
+    //   console.log(data)
+    //   return new Promise(resolve => {
+    //     resolve('sdsd')
+    //   })
+    // }, err => {
+    //   console.log(err)
+    //   return 'sd'
+    // })
+    // console.log(result)
+  // const innerP = new Promise(r => setTimeout(() => r(200), 5000))
+  // const p = new Promise(resolve => {
+  //   resolve(innerP) // resolve 传了一个 Promise
+  // })
+  // console.log(p)
+  // const innerP = new Promise(r => setTimeout(() => r(200), 5000))
+  // const p = new Promise(resolve => {
+  //   resolve(innerP)
+  // })
+  // p.then(val => {
+  //   console.log('p完成了，值：', val) // 5秒后打印 200
+  // })
+
+// 此时 p 并不会立刻 fulfilled，而是跟随 innerP
+// 等 innerP fulfilled 之后，p 才变成 fulfilled
+// const promise = new Promise((resolve, reject) => {
+//   console.log('executor start')
+//   resolve('ok') // ✅ 执行resolve函数，尝试决议promise
+//   console.log('executor end')
+// })
+// // resolve执行完，promise状态变成 fulfilled
+// promise.then(res => {
+//   console.log('then fulfilled callback', res)
+//   return 123
+// }).then(res => {
+//   console.log('2', res)
+// })
+// // console.log(promise, result)
+// console.log('同步代码结束')
+</script>
+</body>
+</html>
