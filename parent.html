@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div>我是父页面</div>
+  <button id="parent">父页面给子页面发送信息</button>
+  <iframe
+    id="mapIframe"
+    src="./child.html"
+    style="width: 500px; height: 500px"
+    onload="iframeLoad"
+  ></iframe>
+</body>
+<script>
+  // 父子通信
+  // 父页面里面 通过iframe 内嵌了子页面
+  // 父/子页面都监听 messgae 事件
+  // postMessage https://developer.mozilla.org/zh-CN/docs/Web/API/Window/postMessage
+  function iframeLoad() {
+    console.log('load');
+  }
+
+  parent.onclick = function() {
+    mapIframe.contentWindow.postMessage("父页面向子页面发送消息", "*")
+  }
+
+  if (typeof window.addEventListener !== 'undefined') {
+    window.addEventListener('message', dealMessage, false);
+  } else if (typeof window.attachEvent !== 'undefined') {
+    window.attachEvent('onmessage', dealMessage);
+  }
+
+  function dealMessage(e) {
+    console.log('parent', e.data);
+  }
+</script>
+</html>

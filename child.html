@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div>我是子页面</div>
+  <button id="child">子页面给父页面发送信息</button>
+</body>
+<script>
+  child.onclick = function() {
+    window.parent.postMessage('子页面向父页面发送消息', '*');
+  }
+
+  if (typeof window.addEventListener !== 'undefined') {
+    window.addEventListener('message', dealMessage, false);
+  } else if (typeof window.attachEvent !== 'undefined') {
+    window.attachEvent('onmessage', dealMessage);
+  }
+
+  function dealMessage(e) {
+    console.log('child', e.data);
+  }
+</script>
+</html>

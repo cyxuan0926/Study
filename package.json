@@ -1,0 +1,15 @@
+{
+  "name": "study",
+  "version": "1.0.0",
+  "description": "study",
+  "main": "index.js",
+  "scripts": {
+    "test": "node ./JS/Node/Process/test.js",
+    "test:checkparams": "port=$npm_package_config_port npm run test --ports=2020 --proxy=http://localhost"
+  },
+  "config": {
+    "port": 12312
+  },
+  "author": "cy",
+  "license": "ISC"
+}

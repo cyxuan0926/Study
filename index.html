@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    #one {
+      width: 400px;
+      height: 400px;
+      border: 1px solid red;
+      
+    }
+    #two {
+      width: 200px;
+      height: 200px;
+      border: 1px solid black;
+      position: relative;
+      left: 20%;
+      top: 20%;
+    } 
+  </style>
+</head>
+<body>
+  <div id="one">
+    <div id="two"></div>
+  </div>
+
+  <button class="btn">测试dispatchEvent()方法</button>
+  <a href=webprint:"0,AFF57518581B2C46DE0AC2D37BA059D764EC224AF3E228F634E4BBD45A4F262F444625856FF835C5"> 点击 </a>
+  <script>
+    // let divs = document.querySelectorAll('div')
+    // for (let i = 0; i < divs.length; i++) {
+    //   divs[i].addEventListener('click', function(event) {
+    //     console.log(i)
+    //     event.stopPropagation() // 阻止冒泡
+    //   }, false)
+    // }
+    // 自定义事件
+    // document.addEventListener('customevent', function(event) {
+    //   alert(event.eventType);
+    // }, false);
+    // one.addEventListener('click', function(event) {
+    //   alert(event.eventType)
+    // }, false);
+    // 调用document对象的 createEvent 方法得到一个event的对象实例
+    // let event = document.createEvent('HTMLEvents'); // createEvent 将会被弃用
+    // initEvent接收3个参数：事件类型、是否冒泡、是否阻止浏览器默认行为
+    // event.initEvent('customevent', true, true);
+    // event.eventType = 'message';
+    // document.dispatchEvent(event);
+    // Event 构造函数创建一个新的 Event对象
+    // let event = new Event(type, [, options]);
+    // type: 事件类型
+    // options: 为对象类型，有两个属性/ bubbles: 布尔值 表示事件是否冒泡/cancelable： 布尔值 表示事件是否可以取消
+    let clickEvent = new Event('click');
+    // dispatchEvent方法 创建完事件后 我们可以使用dispatchEvent方法在目标元素上触发它 element.dispatchEvent(event)
+    let btn = document.querySelector('.btn');
+    btn.addEventListener('click', function() {
+      alert(`${event.isTrusted}`);
+    })
+    btn.dispatchEvent(clickEvent);
+    // btn.onclick = function(event) {
+    //   alert(`${event.isTrusted}`)
+    // }
+    // event.isTrusted 用来表示事件触发的来源 true为用户手动 false 为代码触发
+    // Event 是UIEvent的父类 UIEvent是其他特定事件类型的父类 例如 MouseEvent、TouchEvent、FoucsEvent和 KeyboardEvent
+  </script>
+</body>
+</html>

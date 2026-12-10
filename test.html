@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <a id="toast-btn">点击</a>
+  <button id="btn">特色</button>  
+  <script>
+    // let str = "110101999999707%21So6OAaWmd%2FXPh15WkFYv4IXmm0PNE2%2F1TGwz%2BT3NuptU%2F7Xy%2BcuuvGvi1Aaqm0CeGRK3SE7PwIM7YTqm%2FXhjGlFQ%2FOhKkDMrIwao2W47%2FsvSgJKNWdP4xTqcoF%2FR0deiUCtaTgZQHxsPKntC%2FoY5%2BPuUdXwFoIs%2FITGyzVIaSH8%3D%2101";
+    // const a = encodeURI(str);
+    // const test = `webprint:0,${a}`;
+    // clicks.setAttribute('href', test);
+    // consle.log(a);
+    // let a = 3
+    // const b = 2
+    // function show() {
+    //   // console.log(a);
+    //   console.log(b);
+    //   // const b = 5
+    // }
+    // show()
+    // function makeFns() {
+    //   const arr = []
+    //   for (let i = 0; i < 3; i++) {
+    //     arr.push(function() {
+    //       console.log(i);
+    //     });
+    //   }
+    //   return arr;
+    // }
+    // const fns = makeFns()
+    // fns[0]()
+    // fns[1]()
+    // fns[2]()
+    // const obj = {
+    //   name: '张三',
+    //   greet: function() {
+    //     console.log(`Hello, my name is ${this.name}`);
+    //   } 
+    // }
+    // const greetFn = obj.greet
+    // greetFn() // 
+    // const boundGreetFn = greetFn.bind(obj)
+    // boundGreetFn()
+    // function Person() {}
+    // Person.prototype.say = function() {
+    //   console.log('Hello');
+    // }
+    // const person = new Person()
+    // person.name = '张三'
+    // console.log(person.name)
+    // person.say()
+    // console.log(person.age)
+    // const x = 'all'
+    // function outer() {
+    //   const x = 'outer'
+    //   function inner() {
+    //     const x = 'inner'
+    //     console.log(x)
+    //   }
+    //   inner()
+    // }
+    // outer() // inner
+    // console.log(x) // all
+    // function A() {}
+    // const a = new A()
+    // console.log(a instanceof A)
+    // console.log(a instanceof Object)
+    // console.log(123 instanceof Number) // false
+    // console.log('123' instanceof String)
+    // console.log(new String('123') instanceof String)
+    // function foo() {
+    //   console.log(1);
+    // }
+    // function foo() {
+    //   console.log(2);
+    // }
+    // var foo = 5
+    // foo() // foo = 5, foo() is not a function, so this will throw an error
+    // function fn(a, b) {
+    //   console.log(arguments);
+    // }
+    // fn(1)
+    // const obj = {
+    //   name: '张三',
+    //   greet: () => {
+    //     console.log(`Hello, my name is ${this.name}`);
+    //   } 
+    // }
+    // obj.greet() // Hello, my name is undefined
+    // function Father() {
+    //   this.a = 1
+    // }
+    // Father.prototype.showA = function() {
+    //   console.log(this.a);
+    // }
+    // function Son() {
+    //   // Father.call(this)
+    //   this.b = 2
+    // }
+    // Son.prototype = new Father()
+    // const s = new Son()
+
+    // console.log(s.a) // 1
+    // console.log(s.b) // 2
+    // s.showA() // 1
+    // function counter() {
+    //   let count = 0;
+    //   return function() {
+    //     count++;
+    //     console.log(count);
+    //   }
+    // }
+    // const increment = counter();
+    // increment(); // 输出: 1
+    // increment(); // 输出: 2
+    // increment(); // 输出: 3
+    // var x = 1
+    // function test() {
+    //   console.log(x)
+    //   if (false) {
+    //     var x = 2
+    //   }
+    //   // var x = 2
+    // }
+    // test() // 输出: undefined
+    // const obj = { a : 1 }
+    // const proto = { b : 2 }
+    // Object.setPrototypeOf(obj, proto)
+    // obj.b = 99
+    // console.log(obj.b)
+    // console.log(proto.b)
+    // function Person(name) {
+    //   this.name = name
+    //   return { age: 18 }
+    // }
+    // const p = new Person('张三')
+    // console.log(p.name)
+    // console.log(p.age)
+    // let globalVar = 'I am a global variable';
+    // function outerFunction() {
+    //   let outerVar = 'I am an outer variable';
+    //   return function innerFunction() {
+    //     console.log(globalVar); // Accessing global variable
+    //     console.log(outerVar);  // Accessing outer function variable
+    //   }
+    // }
+    // const fn = outerFunction();
+    // fn();
+    // let c = { greeting: 'Hey!' };
+    // let d;
+    // d = c;
+    // c.greeting = 'Hello';
+    // console.log(d.greeting);
+    // let a = 3;
+    // let b = new Number(3);
+    // let c = 3;
+
+    // console.log(a == b);
+    // console.log(a === b);
+    // console.log(b === c);
+    // class Chameleon {
+    //   static colorChange(newColor) {
+    //     this.newColor = newColor;
+    //     return this.newColor;
+    //   }
+
+    //   constructor({ newColor = 'green' } = {}) {
+    //     this.newColor = newColor;
+    //   }
+    // }
+
+    // const freddie = new Chameleon({ newColor: 'purple' }); // { newcolor: purple }
+    // // console.log(freddie.colorChange('orange')); // 静态方法是定义在类身上的
+    // console.log(Chameleon.colorChange('dd'))
+    // let greeting;
+    // greetign = {}; // Typo!
+    // console.log(greetign);
+//     function Person(firstName, lastName) {
+//   this.firstName = firstName;
+//   this.lastName = lastName;
+// }
+
+// const member = new Person('Lydia', 'Hallie');
+// Person.getFullName = function() {
+//   return `${this.firstName} ${this.lastName}`;
+// };
+
+// console.log(member.getFullName());
+// let number = 0;
+// console.log(number++); // 0 
+// console.log(++number); // 1 2
+// console.log(number); // 2
+// function getPersonInfo(one, two, three) {
+//   console.log(one);
+//   console.log(two);
+//   console.log(three);
+// }
+
+// const person = 'Lydia';
+// const age = 21;
+
+// getPersonInfo`${person} is ${age} years old`; // Lydia is 21 years old
+// function getAge(...args) {
+//   // array: typeof => object
+//   console.log(typeof args);
+// }
+
+// getAge(21);
+  // console.log((0, eval))
+  // const sum = eval('10*10+5');
+//   // console.log(sum)
+//   const obj = { 1: 'a', 2: 'b', 3: 'c' };
+// const set = new Set([1, 2, 3, 4, 5, 2]) 
+// console.log(obj, set)
+// obj.hasOwnProperty('1');
+// obj.hasOwnProperty(1);
+// set.has('1');
+// set.has(1);
+// String.prototype.giveLydiaPizza = () => {
+//   return 'Just give Lydia pizza already!';
+// };
+
+// const name = 'Lydia'; // new String('lydia')
+
+// console.log(name.giveLydiaPizza())
+// const a = {};
+// const b = { key: 'b' };
+// const c = { key: 'c' };
+
+// a[b] = 123;
+// a[c] = 456;
+
+// console.log(a[c]);
+// const foo = () => console.log('First');
+// const bar = () => setTimeout(() => console.log('Second'));
+// const baz = () => console.log('Third');
+
+// bar();
+// foo();
+// baz();
+// (() => {
+//   let x, y;
+//   try {
+//     throw new Error();
+//   } catch (x) {
+//     (x = 1), (y = 2);
+//     console.log(x);
+//   }
+//   console.log(x);
+//   console.log(y);
+// })();
+// function* generator(i) {
+//   yield i;
+//   yield i * 2;
+// }
+
+// const gen = generator(10);
+
+// console.log(gen.next().value);
+// console.log(gen.next().value);
+// const firstPromise = new Promise((res, rej) => {
+//   setTimeout(res, 500, 'one');
+// });
+
+// const secondPromise = new Promise((res, rej) => {
+//   setTimeout(res, 100, 'two');
+// });
+
+// Promise.race([firstPromise, secondPromise]).then(res => console.log(res));
+// const num = parseInt('7*6', 10) // 第一个参数都是当作字符串处理 
+// console.log(num)
+// function getInfo(member, year) {
+//   member.name = 'Lydia';
+//   year = '1998';
+// }
+
+// const person = { name: 'Sarah' };
+// const birthYear = '1997';
+
+// getInfo(person, birthYear);
+
+// console.log(person, birthYear);
+// (() => {
+//   let x = (y = 10);
+// })();
+
+// console.log(x);
+// console.log(typeof y);
+// class Dog {
+//   constructor(name) {
+//     this.name = name;
+//   }
+// }
+
+// Dog.prototype.bark = function() {
+//   console.log(`Woof I am ${this.name}`);
+// };
+
+// const pet = new Dog('Mara');
+
+// pet.bark();
+
+// delete Dog.prototype.bark;
+
+// pet.bark();
+// const name = 'Lydia';
+// age = 21;
+
+// console.log(delete name);
+// console.log(delete age);
+// const person = { name: 'Lydia' };
+
+// Object.defineProperty(person, 'age', { value: 21 }); // enumerable: false,  // 是否可枚举（能不能 for...in / Object.keys 遍历），默认 false
+
+// console.log(person);
+// console.log(Object.keys(person));
+// const settings = {
+//   username: 'lydiahallie',
+//   level: 19,
+//   health: 90,
+//   c: function() {
+//     console.log(1)
+//   }
+// };
+// const o = {
+//   toJSON() {
+//     return 'sadd'
+//   }
+// }
+// const c = new Date('2026-12-04')
+// const d = [undefined, function(){}, 3, 45]
+// const person = {
+//   name: "jdd",
+//   age: 21
+// }
+// const str = JSON.stringify(person, (key, value) => {
+//   if (key === 'age') {
+//     return value + 10;
+//   }
+//   return value
+// })
+// const arr = [1, 2, 43, undefined]
+// const st = JSON.stringify(c, (key, value) => {
+//   console.log(1, key, value)
+//   return value
+// })
+// const data = JSON.stringify(settings, ['level', 'health', 'c'], 2);
+// console.log(data, JSON.stringify(undefined), JSON.stringify([1, 2, function() {}]), JSON.stringify(o), JSON.stringify(c), JSON.stringify(d), str, st);
+// let num = 10;
+
+// const increaseNumber = () => num++;
+// const increasePassedNumber = number => number++;
+
+// const num1 = increaseNumber();
+// const num2 = increasePassedNumber(num1);
+
+// console.log(num1); // 10
+// console.log(num2); // 10
+// const value = { number: 10 };
+
+// const multiply = (x = { ...value }) => {
+//   console.log((x.number *= 2));
+// };
+
+// multiply(); // 
+// multiply();
+// multiply(value);
+// multiply(value);
+// [1, 2, 3, 4].reduce((x, y) => console.log(x, y));
+// const name = 'Lydia Hallie';
+// console.log(name.padStart(13));
+// console.log(name.padStart(2));
+// console.log(String.raw`Hello\nworld`);
+// const dadd = () => {
+//   const cache = {};
+//   return num => {
+//     if (num in cache) {
+//       return `From cache! ${cache[num]}`;
+//     } else {
+//       const result = num + 10;
+//       cache[num] = result;
+//       return `Calculated! ${result}`;
+//     }
+//   };
+// };
+
+// const addFunction = add(); // function(num) {}
+// console.log(addFunction(10));
+// console.log(addFunction(10));
+// console.log(addFunction(5 * 2));
+// 防抖
+function debounce(fn, delay, options = {}) {
+  const { leading = false, trailing = true } = options;
+
+  let timer = null;      // 闭包：保存定时器 id
+  let lastArgs = null;   // 闭包：保存最后一次的参数
+  let lastThis = null;   // 闭包：保存最后一次的 this
+
+  // 真正执行 fn 的内部函数
+  function invoke() {
+    console.log('invoke')
+    timer = null;
+    if (trailing && lastArgs) {
+      console.log('2')
+      fn.apply(lastThis, lastArgs);
+      lastArgs = null;
+      lastThis = null;
+    }
+  }
+
+  function debounced(...args) {
+    // 每次触发，先保存这次的 this 和参数
+    lastThis = this;
+    lastArgs = args;
+
+    const isFirstCall = !timer; // 当前是否处于空闲（新一轮第一次
+    console.log('isfirstcall', isFirstCall)
+
+    if (timer) clearTimeout(timer);
+
+    // leading：空闲时第一次触发，立刻执行
+    if (leading && isFirstCall) {
+      fn.apply(this, args);
+      lastArgs = null;
+      lastThis = null;
+    }
+
+    // 开一个定时器，delay 后走 trailing
+    timer = setTimeout(invoke, delay);
+    console.log(timer, 'ddd')
+  }
+
+  // 手动取消：清掉定时器，丢弃未执行的调用
+  debounced.cancel = function () {
+    if (timer) clearTimeout(timer);
+    timer = null;
+    lastArgs = null;
+    lastThis = null;
+  };
+
+  return debounced;
+}
+
+function throttle(fn, interval, options = {}) {
+  const { leading = true, trailing = true } = options;
+
+  let timer = null;      // 闭包：等待中的定时器
+  let lastTime = 0;      // 闭包：上一次执行的时间戳
+  let lastArgs = null;   // 闭包：最后一次参数
+  let lastThis = null;   // 闭包：最后一次 this
+
+  // 结尾补一次（trailing）
+  function invoke() {
+    timer = null;
+    lastTime = Date.now();
+    console.log(trailing, lastArgs, 'asd')
+    if (trailing && lastArgs) {
+      console.log('lastTime-2', lastTime)
+      fn.apply(lastThis, lastArgs);
+      lastArgs = null;
+      lastThis = null;
+    }
+  }
+
+  function throttled(...args) {
+    const now = Date.now();
+
+    // 如果 leading 关闭，且还没执行过，把 lastTime 设为 now，
+    // 让第一次不立即执行，等一个 interval
+    if (!lastTime && !leading) {
+      console.log('sdsadsad')
+      lastTime = now;
+    }
+    console.log('lastTime', lastTime)
+
+    const remain = interval - (now - lastTime); // 距离下次可执行还剩多少
+    console.log('remain', interval, now, now - lastTime)
+
+    lastThis = this;
+    lastArgs = args;
+
+    if (remain <= 0) {
+      console.log(3)
+      // 时间到了，立刻执行
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      lastTime = now;
+      fn.apply(this, args);
+      lastArgs = null;
+      lastThis = null;
+    } else if (!timer && trailing) {
+      console.log(4)
+      // 还没到时间，挂一个定时器，到点补一次
+      timer = setTimeout(invoke, remain);
+    }
+  }
+
+  throttled.cancel = function () {
+    if (timer) clearTimeout(timer);
+    timer = null;
+    lastTime = 0;
+    lastArgs = null;
+    lastThis = null;
+  };
+
+  return throttled;
+}
+
+function submitForm() {
+  console.log('提交表单，仅执行一次')
+}
+const callbackfn = throttle(submitForm, 5000, { leading: false, trailing: true })
+const btn = document.querySelector('#btn');
+btn.addEventListener('click', callbackfn)
+
+// function debounce(fn, delay, immediate = false) {
+//   let timer = null
+//   return function() {
+//     if (timer) clearTimeout(timer)
+    
+//     if (immediate && !timer) {
+//       console.log('222', arguments)
+//       fn.apply(this, arguments)
+//     }
+    
+//     timer = setTimeout(() => {
+//       if (!immediate) {
+//         console.log('33')
+//         fn.apply(this, arguments)
+//       }
+//       timer = null
+//     }, delay)
+//   }
+// }
+
+function showToast() {
+  console.log('弹出操作成功提示')
+}
+// 第三个参数传true，开启「首次触发立即执行」模式
+const debouncedToast = debounce(showToast, 5000, { leading: false, trailing: true })
+
+const toastBtn = document.querySelector('#toast-btn')
+toastBtn.addEventListener('click', debouncedToast)
+
+// 效果：点击按钮立刻弹出提示，接下来1秒内不管点多少次都不会重复触发
+
+// 完整版防抖
+// function debounce(fn, delay, immediate = false) {
+//   let timer = null
+//   let isInvoked = false
+  
+//   function debounced(...args) {
+//     console.log(...args, 'asd')
+//     if (timer) clearTimeout(timer)
+    
+//     if (immediate && !isInvoked) {
+//       fn.apply(this, args)
+//       isInvoked = true
+//     }
+    
+//     timer = setTimeout(() => {
+//       if (!immediate) {
+//         fn.apply(this, args)
+//       }
+//       timer = null
+//       isInvoked = false
+//     }, delay)
+//   }
+  
+//   debounced.cancel = function() {
+//     clearTimeout(timer)
+//     timer = null
+//     isInvoked = false
+//   }
+  
+//   return debounced
+// }
+
+// // 完整版节流
+// function throttle(fn, delay, options = { leading: true, trailing: true }) {
+//   let timer = null
+//   let lastTime = 0
+  
+//   function throttled(...args) {
+//     const now = Date.now()
+    
+//     // 第一次不立即执行
+//     if (!lastTime && !options.leading) {
+//       lastTime = now
+//     }
+    
+//     const remaining = delay - (now - lastTime)
+    
+//     if (remaining <= 0 || remaining > delay) {
+//       if (timer) {
+//         clearTimeout(timer)
+//         timer = null
+//       }
+//       fn.apply(this, args)
+//       lastTime = now
+//     } else if (!timer && options.trailing) {
+//       timer = setTimeout(() => {
+//         fn.apply(this, args)
+//         lastTime = options.leading ? Date.now() : 0
+//         timer = null
+//       }, remaining)
+//     }
+//   }
+  
+//   throttled.cancel = function() {
+//     clearTimeout(timer)
+//     timer = null
+//     lastTime = 0
+//   }
+  
+//   return throttled
+// }
+// const res = debounce(() => {}, 1000, true)
+// res('s', 1, [22])
+// console.log(res, 'res')
+
+</script>
+</body>
+</html>
