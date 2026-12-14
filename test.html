@@ -9,6 +9,10 @@
   <a id="toast-btn">点击</a>
   <button id="btn">特色</button>  
   <script>
+    function test(event) {
+      console.log(1, event)
+    }
+    btn.onclick = test
     // let str = "110101999999707%21So6OAaWmd%2FXPh15WkFYv4IXmm0PNE2%2F1TGwz%2BT3NuptU%2F7Xy%2BcuuvGvi1Aaqm0CeGRK3SE7PwIM7YTqm%2FXhjGlFQ%2FOhKkDMrIwao2W47%2FsvSgJKNWdP4xTqcoF%2FR0deiUCtaTgZQHxsPKntC%2FoY5%2BPuUdXwFoIs%2FITGyzVIaSH8%3D%2101";
     // const a = encodeURI(str);
     // const test = `webprint:0,${a}`;
@@ -393,131 +397,131 @@
 // console.log(addFunction(10));
 // console.log(addFunction(5 * 2));
 // 防抖
-function debounce(fn, delay, options = {}) {
-  const { leading = false, trailing = true } = options;
+// function debounce(fn, delay, options = {}) {
+//   const { leading = false, trailing = true } = options;
 
-  let timer = null;      // 闭包：保存定时器 id
-  let lastArgs = null;   // 闭包：保存最后一次的参数
-  let lastThis = null;   // 闭包：保存最后一次的 this
+//   let timer = null;      // 闭包：保存定时器 id
+//   let lastArgs = null;   // 闭包：保存最后一次的参数
+//   let lastThis = null;   // 闭包：保存最后一次的 this
 
-  // 真正执行 fn 的内部函数
-  function invoke() {
-    console.log('invoke')
-    timer = null;
-    if (trailing && lastArgs) {
-      console.log('2')
-      fn.apply(lastThis, lastArgs);
-      lastArgs = null;
-      lastThis = null;
-    }
-  }
+//   // 真正执行 fn 的内部函数
+//   function invoke() {
+//     console.log('invoke')
+//     timer = null;
+//     if (trailing && lastArgs) {
+//       console.log('2')
+//       fn.apply(lastThis, lastArgs);
+//       lastArgs = null;
+//       lastThis = null;
+//     }
+//   }
 
-  function debounced(...args) {
-    // 每次触发，先保存这次的 this 和参数
-    lastThis = this;
-    lastArgs = args;
+//   function debounced(...args) {
+//     // 每次触发，先保存这次的 this 和参数
+//     lastThis = this;
+//     lastArgs = args;
 
-    const isFirstCall = !timer; // 当前是否处于空闲（新一轮第一次
-    console.log('isfirstcall', isFirstCall)
+//     const isFirstCall = !timer; // 当前是否处于空闲（新一轮第一次
+//     console.log('isfirstcall', isFirstCall)
 
-    if (timer) clearTimeout(timer);
+//     if (timer) clearTimeout(timer);
 
-    // leading：空闲时第一次触发，立刻执行
-    if (leading && isFirstCall) {
-      fn.apply(this, args);
-      lastArgs = null;
-      lastThis = null;
-    }
+//     // leading：空闲时第一次触发，立刻执行
+//     if (leading && isFirstCall) {
+//       fn.apply(this, args);
+//       lastArgs = null;
+//       lastThis = null;
+//     }
 
-    // 开一个定时器，delay 后走 trailing
-    timer = setTimeout(invoke, delay);
-    console.log(timer, 'ddd')
-  }
+//     // 开一个定时器，delay 后走 trailing
+//     timer = setTimeout(invoke, delay);
+//     console.log(timer, 'ddd')
+//   }
 
-  // 手动取消：清掉定时器，丢弃未执行的调用
-  debounced.cancel = function () {
-    if (timer) clearTimeout(timer);
-    timer = null;
-    lastArgs = null;
-    lastThis = null;
-  };
+//   // 手动取消：清掉定时器，丢弃未执行的调用
+//   debounced.cancel = function () {
+//     if (timer) clearTimeout(timer);
+//     timer = null;
+//     lastArgs = null;
+//     lastThis = null;
+//   };
 
-  return debounced;
-}
+//   return debounced;
+// }
 
-function throttle(fn, interval, options = {}) {
-  const { leading = true, trailing = true } = options;
+// function throttle(fn, interval, options = {}) {
+//   const { leading = true, trailing = true } = options;
 
-  let timer = null;      // 闭包：等待中的定时器
-  let lastTime = 0;      // 闭包：上一次执行的时间戳
-  let lastArgs = null;   // 闭包：最后一次参数
-  let lastThis = null;   // 闭包：最后一次 this
+//   let timer = null;      // 闭包：等待中的定时器
+//   let lastTime = 0;      // 闭包：上一次执行的时间戳
+//   let lastArgs = null;   // 闭包：最后一次参数
+//   let lastThis = null;   // 闭包：最后一次 this
 
-  // 结尾补一次（trailing）
-  function invoke() {
-    timer = null;
-    lastTime = Date.now();
-    console.log(trailing, lastArgs, 'asd')
-    if (trailing && lastArgs) {
-      console.log('lastTime-2', lastTime)
-      fn.apply(lastThis, lastArgs);
-      lastArgs = null;
-      lastThis = null;
-    }
-  }
+//   // 结尾补一次（trailing）
+//   function invoke() {
+//     timer = null;
+//     lastTime = Date.now();
+//     console.log(trailing, lastArgs, 'asd')
+//     if (trailing && lastArgs) {
+//       console.log('lastTime-2', lastTime)
+//       fn.apply(lastThis, lastArgs);
+//       lastArgs = null;
+//       lastThis = null;
+//     }
+//   }
 
-  function throttled(...args) {
-    const now = Date.now();
+//   function throttled(...args) {
+//     const now = Date.now();
 
-    // 如果 leading 关闭，且还没执行过，把 lastTime 设为 now，
-    // 让第一次不立即执行，等一个 interval
-    if (!lastTime && !leading) {
-      console.log('sdsadsad')
-      lastTime = now;
-    }
-    console.log('lastTime', lastTime)
+//     // 如果 leading 关闭，且还没执行过，把 lastTime 设为 now，
+//     // 让第一次不立即执行，等一个 interval
+//     if (!lastTime && !leading) {
+//       console.log('sdsadsad')
+//       lastTime = now;
+//     }
+//     console.log('lastTime', lastTime)
 
-    const remain = interval - (now - lastTime); // 距离下次可执行还剩多少
-    console.log('remain', interval, now, now - lastTime)
+//     const remain = interval - (now - lastTime); // 距离下次可执行还剩多少
+//     console.log('remain', interval, now, now - lastTime)
 
-    lastThis = this;
-    lastArgs = args;
+//     lastThis = this;
+//     lastArgs = args;
 
-    if (remain <= 0) {
-      console.log(3)
-      // 时间到了，立刻执行
-      if (timer) {
-        clearTimeout(timer);
-        timer = null;
-      }
-      lastTime = now;
-      fn.apply(this, args);
-      lastArgs = null;
-      lastThis = null;
-    } else if (!timer && trailing) {
-      console.log(4)
-      // 还没到时间，挂一个定时器，到点补一次
-      timer = setTimeout(invoke, remain);
-    }
-  }
+//     if (remain <= 0) {
+//       console.log(3)
+//       // 时间到了，立刻执行
+//       if (timer) {
+//         clearTimeout(timer);
+//         timer = null;
+//       }
+//       lastTime = now;
+//       fn.apply(this, args);
+//       lastArgs = null;
+//       lastThis = null;
+//     } else if (!timer && trailing) {
+//       console.log(4)
+//       // 还没到时间，挂一个定时器，到点补一次
+//       timer = setTimeout(invoke, remain);
+//     }
+//   }
 
-  throttled.cancel = function () {
-    if (timer) clearTimeout(timer);
-    timer = null;
-    lastTime = 0;
-    lastArgs = null;
-    lastThis = null;
-  };
+//   throttled.cancel = function () {
+//     if (timer) clearTimeout(timer);
+//     timer = null;
+//     lastTime = 0;
+//     lastArgs = null;
+//     lastThis = null;
+//   };
 
-  return throttled;
-}
+//   return throttled;
+// }
 
-function submitForm() {
-  console.log('提交表单，仅执行一次')
-}
-const callbackfn = throttle(submitForm, 5000, { leading: false, trailing: true })
-const btn = document.querySelector('#btn');
-btn.addEventListener('click', callbackfn)
+// function submitForm() {
+//   console.log('提交表单，仅执行一次')
+// }
+// const callbackfn = throttle(submitForm, 5000, { leading: false, trailing: true })
+// const btn = document.querySelector('#btn');
+// btn.addEventListener('click', callbackfn)
 
 // function debounce(fn, delay, immediate = false) {
 //   let timer = null
@@ -539,14 +543,14 @@ btn.addEventListener('click', callbackfn)
 //   }
 // }
 
-function showToast() {
-  console.log('弹出操作成功提示')
-}
-// 第三个参数传true，开启「首次触发立即执行」模式
-const debouncedToast = debounce(showToast, 5000, { leading: false, trailing: true })
+// function showToast() {
+//   console.log('弹出操作成功提示')
+// }
+// // 第三个参数传true，开启「首次触发立即执行」模式
+// const debouncedToast = debounce(showToast, 5000, { leading: false, trailing: true })
 
-const toastBtn = document.querySelector('#toast-btn')
-toastBtn.addEventListener('click', debouncedToast)
+// const toastBtn = document.querySelector('#toast-btn')
+// toastBtn.addEventListener('click', debouncedToast)
 
 // 效果：点击按钮立刻弹出提示，接下来1秒内不管点多少次都不会重复触发
 
@@ -623,8 +627,95 @@ toastBtn.addEventListener('click', debouncedToast)
 // }
 // const res = debounce(() => {}, 1000, true)
 // res('s', 1, [22])
-// console.log(res, 'res')
+// console.log(res, 'res'
 
+// const p = new Promise((resolve, reject) => {
+//   // resolve(5)
+//   throw 3
+//   setTimeout(() => {
+//     reject(2)
+//   })
+//   console.log('22222')
+// })
+// console.log(p)
+// console.log(p)
+// p.then(value => {
+//   console.log(value, 1)
+// })
+// p.then(value => {
+//   console.log(value, '2')
+// })
+// const p2 = Promise.resolve(2)
+// const p3 = Promise.resolve(1)
+// const p1 = Promise.reject(p2)
+// p1.catch(reason => {
+//   console.log(reason, p2 === p3)
+//   reason.then(value => {
+//     console.log('adasd', value)
+//   })
+// })
+// const p4 = Promise.resolve(p)
+
+// console.log(p4 === p)
+// p4.then(value => {
+//   console.log(value, 'd')
+// }, reason => {
+//   console.log(reason, 'd')
+// })
+// p1.then(l => {
+//   console.log(l, 'd')
+// }, f => {
+//   console.log('f', f)
+// })
+// p.then(value => {
+//   console.log(2, 'value', value)
+// }, reason => {
+//   console.log(2, 'reason', reason)
+// })
+// console.log(p)
+// const promise = new Promise((resolve, reject) => {
+//   setTimeout(() => {
+//     resolve(2)
+//   }, 1000)
+// })
+// promise.then(value => {
+//   console.log(value)
+// })
+// const p1 = Promise.resolve(1)
+// const p2 = Promise.resolve(Promise.reject(2))
+// const p3 = Promise.reject(3)
+// const p4 = Promise.reject(4)
+// const p5 = Promise.resolve(Promise.resolve(5))
+// const pall = Promise.all([p1, p2])
+// pall.then(values => {
+//   console.log('all-values', values)
+// }, reason => {
+//   console.log('all-reason', reason)
+// })
+// const prace = Promise.race([p2, p5, p1])
+// prace.then(value => {
+//   console.log('race-value', value)
+// }, reason => {
+//   console.log('race-reason', reason)
+// })
+function doSomething(action) {
+  return Promise.try(action, 1, 2, 4)
+    .then(result => console.log('then', result))
+    .catch(error => console.error('catch', error.message))
+    .finally(() => console.log("完成"));
+}
+
+// doSomething((...args) => `同步的结果${args}`);
+
+// doSomething(() => {
+//   throw new Error("同步的错误");
+// });
+
+// doSomething(async () => "异步的结果");
+
+doSomething(async () => {
+  throw new Error("异步的错误");
+});
 </script>
 </body>
 </html>

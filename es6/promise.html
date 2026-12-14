@@ -106,6 +106,40 @@
     // }, reason => {
     //   console.log('reason')
     // })
+    // function tetst() {
+    //   test()
+    // }
+    // function test() {
+    //   throw 3;
+    // }
+    // // try...catch... 抓取当前调用栈同步执行过程中 立刻抛出的错误 
+    // try {
+    //   // const result = test()
+    //   // Promise.reject(2).catch(err => {
+    //   //   console.log(err, 'd')
+    //   // })
+    //   // console.log(2)
+    //   // setTimeout(() => {
+    //   //   test()
+    //   // })
+    //   tetst()
+    // } catch {
+    //   console.log('asdasd')
+    // } finally {
+    //   console.log(1212)
+    // }
+    // console.log(4)
+    const p = new Promise((resolve, reject) => {
+      resolve(2)
+    })
+    p.then(value => {
+      console.log('d', value)
+      return new Promise((_, reject) => reject(value))
+    }).then(value => {
+      console.log(value, 'value')
+    }, reason => {
+      console.log('reason', reason)
+    })
   </script>
 </body>
 </html>
