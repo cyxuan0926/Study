@@ -11,5 +11,10 @@
     "port": 12312
   },
   "author": "cy",
-  "license": "ISC"
+  "license": "ISC",
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
 }

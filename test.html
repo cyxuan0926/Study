@@ -713,9 +713,25 @@ function doSomething(action) {
 
 // doSomething(async () => "异步的结果");
 
-doSomething(async () => {
-  throw new Error("异步的错误");
-});
+// doSomething(async () => {
+//   throw new Error("异步的错误");
+// });
+const test12 = () => 'dddd'
+const fn = async function () {
+  try {
+    console.log(1)
+    const result = await test12()
+    // 后面的相当于then(() => { console.log(2, result)})
+    console.log(2, result)
+    return 56
+  } catch(err) {
+    console.log(err)
+  }
+}
+const result = fn()
+result.then(value => {
+  console.log(3, value)
+})
 </script>
 </body>
 </html>

@@ -22,12 +22,11 @@
   </style>
 </head>
 <body>
-  <div id="one">
-    <div id="two"></div>
-  </div>
-
+  <div id="one"></div>
+  <div id="two"></div>
+<!-- 
   <button class="btn">测试dispatchEvent()方法</button>
-  <a href=webprint:"0,AFF57518581B2C46DE0AC2D37BA059D764EC224AF3E228F634E4BBD45A4F262F444625856FF835C5"> 点击 </a>
+  <a href=webprint:"0,AFF57518581B2C46DE0AC2D37BA059D764EC224AF3E228F634E4BBD45A4F262F444625856FF835C5"> 点击 </a> -->
   <script>
     // let divs = document.querySelectorAll('div')
     // for (let i = 0; i < divs.length; i++) {
@@ -53,13 +52,13 @@
     // let event = new Event(type, [, options]);
     // type: 事件类型
     // options: 为对象类型，有两个属性/ bubbles: 布尔值 表示事件是否冒泡/cancelable： 布尔值 表示事件是否可以取消
-    let clickEvent = new Event('click');
+    // let clickEvent = new Event('click');
     // dispatchEvent方法 创建完事件后 我们可以使用dispatchEvent方法在目标元素上触发它 element.dispatchEvent(event)
-    let btn = document.querySelector('.btn');
-    btn.addEventListener('click', function() {
-      alert(`${event.isTrusted}`);
-    })
-    btn.dispatchEvent(clickEvent);
+    // let btn = document.querySelector('.btn');
+    // btn.addEventListener('click', function() {
+    //   alert(`${event.isTrusted}`);
+    // })
+    // btn.dispatchEvent(clickEvent);
     // btn.onclick = function(event) {
     //   alert(`${event.isTrusted}`)
     // }
