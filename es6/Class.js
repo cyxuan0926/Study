@@ -641,4 +641,4 @@ class Children extends Parent {
 }
 const child = new Children(1, 2, 'asd')
 child.toString()
-console.log(Object.prototype.toString('adasd'))
+console.log(Object.prototype.toString())
